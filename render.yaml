@@ -1,0 +1,16 @@
+# Exported from Render on 2026-12-24T11:32:36Z
+version: "1"
+projects:
+- name: My project
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: bin2card_bot
+      runtime: python
+      repo: https://github.com/ddependence/bin2card_bot
+      plan: free
+      region: oregon
+      buildCommand: pip install -r requirements.txt
+      startCommand: python api_bot.py
+      autoDeployTrigger: commit
